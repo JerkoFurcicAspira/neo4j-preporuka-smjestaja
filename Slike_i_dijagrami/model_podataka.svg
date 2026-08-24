@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="780" viewBox="0 0 900 780" font-family="Segoe UI, Calibri, Arial, sans-serif">
+
+  <rect width="900" height="780" fill="#FFFFFF"/>
+
+  <defs>
+    <marker id="strelica" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3F3F46"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== Naslov i legenda ==================== -->
+  <text x="40" y="44" font-size="17" font-weight="700" fill="#1F1F23">Model grafovske baze podataka</text>
+  <text x="40" y="68" font-size="12.5" fill="#52525B">Aplikacija za preporuku smještaja &#183; Neo4j</text>
+  <line x1="40" y1="86" x2="860" y2="86" stroke="#D4D4D8" stroke-width="1"/>
+  <text x="40" y="110" font-size="11.5" fill="#71717A">Pravokutnici su tipovi čvorova, strelice tipovi veza. Svojstva veza navedena su uz strelicu.</text>
+  <text x="40" y="127" font-size="11.5" fill="#71717A">Kardinalnosti su označene kurzivom na krajevima veza.</text>
+
+  <!-- ==================== VEZA: BOOKED ==================== -->
+  <text x="416" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1F23">BOOKED</text>
+  <line x1="270" y1="250" x2="558" y2="250" stroke="#3F3F46" stroke-width="1.8"
+        marker-end="url(#strelica)"/>
+  <g font-size="11.5" fill="#52525B">
+    <text x="292" y="270">bookingId : String</text>
+    <text x="292" y="285">checkIn : Date</text>
+    <text x="292" y="300">checkOut : Date</text>
+    <text x="292" y="315">nights : Integer</text>
+    <text x="292" y="330">guests : Integer</text>
+    <text x="292" y="345">totalPrice : Float</text>
+    <text x="292" y="360">status : String</text>
+    <text x="292" y="375">bookedAt : DateTime</text>
+  </g>
+
+  <!-- ==================== VEZA: REVIEWED ==================== -->
+  <text x="416" y="392" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1F23">REVIEWED</text>
+  <line x1="270" y1="400" x2="558" y2="400" stroke="#3F3F46" stroke-width="1.8"
+        marker-end="url(#strelica)"/>
+  <g font-size="11.5" fill="#52525B">
+    <text x="292" y="420">rating : Integer (1&#8211;5)</text>
+    <text x="292" y="435">comment : String</text>
+    <text x="292" y="450">reviewedAt : Date</text>
+  </g>
+
+  <!-- ==================== VEZA: LOCATED_IN ==================== -->
+  <line x1="715" y1="430" x2="715" y2="541" stroke="#3F3F46" stroke-width="1.8"
+        marker-end="url(#strelica)"/>
+  <text x="729" y="490" font-size="14" font-weight="700" fill="#1F1F23">LOCATED_IN</text>
+
+  <!-- ==================== ČVOR: User ==================== -->
+  <rect x="40" y="200" width="230" height="220" rx="8" fill="#EDF2F9" stroke="#2C5282" stroke-width="1.6"/>
+  <path d="M40 208 a8 8 0 0 1 8 -8 h214 a8 8 0 0 1 8 8 v28 h-230 z" fill="#2C5282"/>
+  <text x="155" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">User</text>
+  <g font-size="12" fill="#1F2937">
+    <text x="56" y="262" font-weight="600">userId : String</text>
+    <text x="56" y="278" font-size="10.5" fill="#2C5282">UNIQUE</text>
+    <text x="56" y="298">name : String</text>
+    <text x="56" y="317" font-weight="600">email : String</text>
+    <text x="56" y="333" font-size="10.5" fill="#2C5282">UNIQUE</text>
+    <text x="56" y="353">registeredAt : Date</text>
+    <text x="56" y="372">city : String</text>
+  </g>
+
+  <!-- ==================== ČVOR: Accommodation ==================== -->
+  <rect x="558" y="160" width="302" height="270" rx="8" fill="#E9F4F0" stroke="#1F6B58" stroke-width="1.6"/>
+  <path d="M558 168 a8 8 0 0 1 8 -8 h286 a8 8 0 0 1 8 8 v28 h-302 z" fill="#1F6B58"/>
+  <text x="709" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Accommodation</text>
+  <g font-size="12" fill="#1F2937">
+    <text x="574" y="222" font-weight="600">accId : String</text>
+    <text x="574" y="238" font-size="10.5" fill="#1F6B58">UNIQUE</text>
+    <text x="574" y="258">name : String</text>
+    <text x="574" y="276">type : String</text>
+    <text x="574" y="294">pricePerNight : Float</text>
+    <text x="574" y="312">capacity : Integer</text>
+    <text x="574" y="330">amenities : List&#60;String&#62;</text>
+    <text x="574" y="348">description : String</text>
+    <text x="574" y="366">avgRating : Float</text>
+    <text x="574" y="382" font-size="10.5" fill="#1F6B58">izvedeno svojstvo</text>
+    <text x="574" y="402">createdAt : Date</text>
+  </g>
+
+  <!-- ==================== ČVOR: Location ==================== -->
+  <rect x="558" y="541" width="302" height="194" rx="8" fill="#FDF4E5" stroke="#92640F" stroke-width="1.6"/>
+  <path d="M558 549 a8 8 0 0 1 8 -8 h286 a8 8 0 0 1 8 8 v28 h-302 z" fill="#92640F"/>
+  <text x="709" y="570" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Location</text>
+  <g font-size="12" fill="#1F2937">
+    <text x="574" y="603" font-weight="600">locationId : String</text>
+    <text x="574" y="619" font-size="10.5" fill="#92640F">UNIQUE</text>
+    <text x="574" y="639">city : String</text>
+    <text x="574" y="657">region : String</text>
+    <text x="574" y="675">country : String</text>
+    <text x="574" y="693">latitude : Float</text>
+    <text x="574" y="711">longitude : Float</text>
+  </g>
+
+  <!-- ==================== Kardinalnosti ==================== -->
+  <g font-size="11" fill="#71717A" font-style="italic">
+    <text x="277" y="246">N</text>
+    <text x="551" y="246" text-anchor="end">M</text>
+    <text x="277" y="396">N</text>
+    <text x="551" y="396" text-anchor="end">M</text>
+    <text x="708" y="447" text-anchor="end">N</text>
+    <text x="708" y="536" text-anchor="end">1</text>
+  </g>
+
+  <!-- ==================== Napomena o jezgri modela ==================== -->
+  <text x="40" y="474" font-size="11.5" font-weight="700" fill="#1F1F23">Obrazac za preporuku:</text>
+  <text x="40" y="493" font-size="11" fill="#52525B">(ja:User)-[:BOOKED]-&#62;(:Accommodation)</text>
+  <text x="40" y="510" font-size="11" fill="#52525B">&#160;&#160;&#160;&#160;&#60;-[:BOOKED]-(drugi:User)-[:BOOKED]-&#62;(preporuka)</text>
+  <text x="40" y="534" font-size="11" fill="#71717A" font-style="italic">Dva skoka kroz graf zamjenjuju trostruko</text>
+  <text x="40" y="550" font-size="11" fill="#71717A" font-style="italic">samospajanje tablice u relacijskom modelu.</text>
+
+</svg>

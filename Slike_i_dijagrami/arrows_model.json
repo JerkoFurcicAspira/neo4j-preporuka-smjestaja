@@ -1,0 +1,155 @@
+{
+  "diagramName": "Model podataka - Aplikacija za preporuku smjestaja (Neo4j)",
+  "nodes": [
+    {
+      "id": "n0",
+      "position": { "x": -420, "y": 0 },
+      "caption": "",
+      "labels": ["User"],
+      "properties": {
+        "userId": "String (UNIQUE)",
+        "name": "String",
+        "email": "String (UNIQUE)",
+        "registeredAt": "Date",
+        "city": "String"
+      },
+      "style": {
+        "node-color": "#EDF2F9",
+        "border-color": "#2C5282",
+        "label-background-color": "#2C5282",
+        "label-color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "n1",
+      "position": { "x": 300, "y": 0 },
+      "caption": "",
+      "labels": ["Accommodation"],
+      "properties": {
+        "accId": "String (UNIQUE)",
+        "name": "String",
+        "type": "String",
+        "pricePerNight": "Float",
+        "capacity": "Integer",
+        "amenities": "List<String>",
+        "description": "String",
+        "avgRating": "Float (izvedeno)",
+        "createdAt": "Date"
+      },
+      "style": {
+        "node-color": "#E9F4F0",
+        "border-color": "#1F6B58",
+        "label-background-color": "#1F6B58",
+        "label-color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "n2",
+      "position": { "x": 300, "y": -380 },
+      "caption": "",
+      "labels": ["Location"],
+      "properties": {
+        "locationId": "String (UNIQUE)",
+        "city": "String",
+        "region": "String",
+        "country": "String",
+        "latitude": "Float",
+        "longitude": "Float"
+      },
+      "style": {
+        "node-color": "#FDF4E5",
+        "border-color": "#92640F",
+        "label-background-color": "#92640F",
+        "label-color": "#FFFFFF"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r0",
+      "type": "BOOKED",
+      "fromId": "n0",
+      "toId": "n1",
+      "properties": {
+        "bookingId": "String",
+        "checkIn": "Date",
+        "checkOut": "Date",
+        "nights": "Integer",
+        "guests": "Integer",
+        "totalPrice": "Float",
+        "status": "String",
+        "bookedAt": "DateTime"
+      },
+      "style": {}
+    },
+    {
+      "id": "r1",
+      "type": "REVIEWED",
+      "fromId": "n0",
+      "toId": "n1",
+      "properties": {
+        "rating": "Integer (1-5)",
+        "comment": "String",
+        "reviewedAt": "Date"
+      },
+      "style": {}
+    },
+    {
+      "id": "r2",
+      "type": "LOCATED_IN",
+      "fromId": "n1",
+      "toId": "n2",
+      "properties": {},
+      "style": {}
+    }
+  ],
+  "style": {
+    "font-family": "Segoe UI, Calibri, Arial, sans-serif",
+    "background-color": "#FFFFFF",
+    "node-color": "#FFFFFF",
+    "border-width": 3,
+    "border-color": "#3F3F46",
+    "radius": 60,
+    "node-padding": 6,
+    "node-margin": 3,
+    "outside-position": "auto",
+    "node-icon-image": "",
+    "node-label-position": "inside",
+    "caption-position": "inside",
+    "caption-max-width": 200,
+    "caption-color": "#1F1F23",
+    "caption-font-size": 34,
+    "caption-font-weight": "normal",
+    "label-position": "inside",
+    "label-display": "pill",
+    "label-color": "#FFFFFF",
+    "label-background-color": "#3F3F46",
+    "label-border-color": "#3F3F46",
+    "label-border-width": 0,
+    "label-font-size": 28,
+    "label-padding": 5,
+    "label-margin": 4,
+    "directionality": "directed",
+    "detail-position": "inline",
+    "detail-orientation": "parallel",
+    "arrow-width": 3,
+    "arrow-color": "#3F3F46",
+    "margin-start": 5,
+    "margin-end": 5,
+    "margin-peer": 20,
+    "attachment-start": "normal",
+    "attachment-end": "normal",
+    "relationship-icon-image": "",
+    "type-color": "#1F1F23",
+    "type-background-color": "#FFFFFF",
+    "type-border-color": "#FFFFFF",
+    "type-border-width": 0,
+    "type-font-size": 24,
+    "type-padding": 5,
+    "property-position": "outside",
+    "property-alignment": "colon",
+    "property-color": "#52525B",
+    "property-font-size": 20,
+    "property-font-weight": "normal"
+  }
+}

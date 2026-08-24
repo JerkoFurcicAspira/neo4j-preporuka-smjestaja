@@ -1,0 +1,33 @@
+# ============================================================
+# .gitignore - Završni rad Neo4j
+# ============================================================
+
+# --- Kredencijali (NIKAD u repozitorij!) ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Uredivači i OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# --- Skrivanje internih i generiranih materijala rada ---
+.claude/
+_Administracija/
+Dokumentacija/
+Literatura/
+Rad/
+PLAN_RADA.md

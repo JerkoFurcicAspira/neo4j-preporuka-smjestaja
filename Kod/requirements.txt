@@ -1,0 +1,28 @@
+# ============================================================
+# Završni rad: Implementacija Neo4j baze podataka
+#              za aplikaciju za preporuku smještaja
+# Kandidat: Jerko Furčić | Mentor: prof. Vujasnović
+# ------------------------------------------------------------
+# Instalacija:
+#   python -m venv .venv
+#   .venv\Scripts\activate        (Windows)
+#   pip install -r requirements.txt
+#
+# NAPOMENA: nakon uspješne instalacije pokreni
+#   pip freeze > requirements.lock.txt
+# kako bi se točne verzije zabilježile za obranu rada.
+# ============================================================
+
+# --- Osnovne (obavezne) ovisnosti -----------------------------
+# Službeni Neo4j driver za Python (izvršavanje Cypher upita)
+neo4j>=5.20
+
+# Web framework za izradu korisničkog sučelja aplikacije
+streamlit>=1.35
+
+# Čitanje konfiguracije (kredencijala) iz .env datoteke
+python-dotenv>=1.0
+
+# --- Pomoćne ovisnosti ----------------------------------------
+# Rad s tabličnim podacima i prikaz rezultata upita u Streamlitu
+pandas>=2.2
